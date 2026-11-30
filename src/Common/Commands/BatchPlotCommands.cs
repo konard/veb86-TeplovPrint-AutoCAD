@@ -62,7 +62,7 @@ public sealed partial class BatchPlotCommands : IExtensionApplication
 #endif
 
 #if NANOCAD
-        // nanoCAD: plotter and menu integration is AutoCAD-specific, it must not block loading the commands.
+        // Keep plotter and command alias setup from blocking command registration in nanoCAD.
         try
         {
             InitializeCadIntegration();
@@ -70,7 +70,7 @@ public sealed partial class BatchPlotCommands : IExtensionApplication
         catch (System.Exception ex)
         {
             CadApp.DocumentManager.MdiActiveDocument?.Editor.WriteMessage(
-                "\nTeplov Print: не удалось настроить плоттеры или меню: " + ex.Message);
+                "\nTeplov Print: не удалось настроить плоттеры или сокращения команд: " + ex.Message);
         }
 #else
         InitializeCadIntegration();
@@ -85,8 +85,6 @@ public sealed partial class BatchPlotCommands : IExtensionApplication
         var jpgInstall = AcadPlotterInstaller.InstallJpgPlotter();
         AcadPlotterInstaller.RefreshPlotterDevicesIfNeeded(
             pdfInstall.Written || pngInstall.Written || jpgInstall.Written);
-        CadMenuInstaller.Install();
-
         CommandAliasManager.Apply(AppSettingsStore.Load().CommandAliases, out _);
     }
 

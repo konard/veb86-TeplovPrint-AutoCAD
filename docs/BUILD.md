@@ -28,7 +28,7 @@ dotnet build LA.BatchPlot.sln
 
 Ограничения nanoCAD 24, которые нужно учитывать в коде:
 
-- часть членов `hostmgd.dll` в nanoCAD 24 — заглушки: вместо работы они показывают модальное окно «Mgd / NOT_IMPLEMENTED / <член>» (например, `Application.MenuBar`, `Application.MenuGroups`, `PlotConfigManager.RefreshList`, `PlotInfoValidator.Validate`). Такие вызовы исключаются из сборки nanoCAD через `#if !NANOCAD`;
+- часть членов `hostmgd.dll` в nanoCAD 24 — заглушки: вместо работы они показывают модальное окно «Mgd / NOT_IMPLEMENTED / <член>» (например, `PlotConfigManager.RefreshList` и `PlotInfoValidator.Validate`). Такие вызовы исключаются из сборки nanoCAD через `#if !NANOCAD`;
 - `NETLOAD` загружает плагин через `Assembly.LoadFile` в отдельный `AssemblyLoadContext` и вызывает `Initialize()` для каждой новой загруженной копии сборки. Поэтому `AssemblyVersion` должна быть четырёхкомпонентной (`1.0.0.0`): WPF ищет загруженную сборку по версии из pack URI XAML, и при `1.0.0` загружалась вторая копия DLL («отсутствует ресурс, соответствующий uri …»), а `PluginAssemblyResolver` никогда не загружает уже загруженную сборку повторно.
 - плоттеры комплекта `LA_*.pc3`/`LA_*.pmp` — шаблоны AutoCAD с драйверами Autodesk (`pdfplot16.hdi` и др.); при установке путь драйвера копируется из штатного `DWG To PDF.pc3` AutoCAD. В nanoCAD такого плоттера нет, поэтому сборка nanoCAD не создаёт `LA_*` (`AcadPlotterInstaller.UsesBundledLaPlotters == false`), а печатает через собственные плоттеры nanoCAD, выбранные `PlotDeviceSelector` из `PlotSettingsValidator.GetPlotDeviceList()` (сначала встроенный PDF-плоттер; переопределяется переменной окружения `TEPLOV_PRINT_PDF_DEVICE`). Пользовательская бумага в nanoCAD не регистрируется: используется ближайший формат плоттера.
 - в issue #7 nanoCAD 24 отклонил все попытки настроить через `PlotSettingsValidator` объект `PlotSettings` вне базы чертежа (`new PlotSettings(...)` для `PlotInfo.OverrideSettings`) исключением `SEHException` «External component has thrown an exception»: обёртки `hostdbmgd.dll` перехватывают только `OdError`, остальные нативные исключения приходят без описания. В сборке nanoCAD `OutputWithJobSettings` в этом случае применяет параметры к самому листу (`OutputWithConfiguredLayout`), печатает его без `OverrideSettings` и восстанавливает прежние параметры листа. Каждый шаг `ConfigurePlotSettings` выполняется через `PlotStepException.Run`, поэтому в ошибке видно, какой вызов отклонён.
@@ -55,8 +55,8 @@ dotnet test tests/NcadBatchPlot.Tests
 `scripts/package-release.ps1` формирует локальный выпуск из трёх папок сборки. Перед запуском соберите все DLL (`-Target All`):
 
 ```powershell
-.\scripts\package-release.ps1 -Version 1.0.8
-.\scripts\test-release-package.ps1 -Version 1.0.8
+.\scripts\package-release.ps1 -Version 1.0.9
+.\scripts\test-release-package.ps1 -Version 1.0.9
 ```
 
 Архивы создаются в папке `release` и не входят в исходный код:

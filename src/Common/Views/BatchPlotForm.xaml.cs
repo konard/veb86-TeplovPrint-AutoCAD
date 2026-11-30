@@ -277,7 +277,11 @@ public sealed partial class BatchPlotForm : Window
         var library = TitleBlockLibraryStore.Load();
         if (_frameSourceMode == FrameSourceMode.Library && library.Blocks.Count == 0)
         {
-        System.Windows.MessageBox.Show("Библиотека форматов пуста. Сначала выберите «Добавить формат» в меню пакетной печати.", "Пакетная печать", MessageBoxButton.OK, MessageBoxImage.Information);
+            System.Windows.MessageBox.Show(
+                "Библиотека форматов пуста. Выполните команду ZBP_ADD_TITLE_BLOCK, чтобы добавить формат.",
+                "Пакетная печать",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
             ClearSequenceOverlay();
             RefreshStatus();
             return;

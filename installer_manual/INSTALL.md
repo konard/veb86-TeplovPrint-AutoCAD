@@ -60,7 +60,7 @@ AutoCAD автоматически загружает пакеты из папк
    %APPDATA%\Autodesk\ApplicationPlugins\TeplovPrint.bundle\...
    ```
 
-3. Откройте меню **Teplov → Пакетная печать** или выполните команду `ZBP_SHOW_PANEL`.
+3. Введите `ZBP_SHOW_PANEL` в командной строке AutoCAD.
 
 Если плагин не загрузился автоматически, выполните `NETLOAD` и выберите
 `%APPDATA%\Autodesk\ApplicationPlugins\TeplovPrint.bundle\Contents\AutoCAD2015-2024\AcadBatchPlot.dll`.
@@ -79,14 +79,13 @@ AutoCAD автоматически загружает пакеты из папк
 
 Особенности nanoCAD:
 
-- команды плагина доступны из командной строки (`ZBP_SHOW_PANEL`, `ZBP_SETTINGS` и т. д.,
-  полный список — в `README.md` проекта); пункт меню **Teplov** создаётся, только если
-  интерфейс nanoCAD это позволяет;
 - команда `ZBP_INSTALL_AUTOLOAD` рассчитана на AutoCAD; для nanoCAD используйте автозагрузку
   `APPLOAD`, описанную выше;
 - если печать в nanoCAD завершается ошибкой `TYPE_E_LIBNOTREGISTERED` (0x8002801D), восстановите
   установку nanoCAD (Параметры Windows → Приложения → nanoCAD → Изменить → Восстановить, от имени
   администратора) и перезапустите nanoCAD.
+
+Команды плагина доступны из командной строки AutoCAD и nanoCAD. [Полный список команд](https://github.com/veb86/TeplovPrint-AutoCAD/blob/main/docs/COMMANDS.md).
 
 ## 5. Обновление
 

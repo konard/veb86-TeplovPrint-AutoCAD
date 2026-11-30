@@ -41,5 +41,9 @@
       <_Parameter1>PluginProjectPath</_Parameter1>
       <_Parameter2>$(RepoRoot)src\NcadBatchPlot\NcadBatchPlot.csproj</_Parameter2>
     </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>CommandGuidePath</_Parameter1>
+      <_Parameter2>$(RepoRoot)docs\COMMANDS.md</_Parameter2>
+    </AssemblyAttribute>
   </ItemGroup>
 </Project>

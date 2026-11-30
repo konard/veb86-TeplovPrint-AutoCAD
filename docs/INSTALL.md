@@ -2,17 +2,17 @@
 
 ## Выбор DLL
 
-Используйте сборку, соответствующую версии AutoCAD:
+Используйте сборку, соответствующую версии вашей CAD:
 
 - AutoCAD 2015–2024 (в том числе 2021): `bin-acad/AcadBatchPlot.dll`;
 - AutoCAD 2025–2027: `bin-acad2025-2027/AcadBatchPlot.Core.dll`;
-- nanoCAD 24: `bin-nanocad24/NcadBatchPlot.dll`.
+- nanoCAD 24 и 25: `bin-nanocad24/NcadBatchPlot.dll`.
 
 Не смешивайте DLL из разных папок в одной установке.
 
 ## Установка в профиль пользователя (без инсталлятора)
 
-Архив выпуска `Teplov-Print-manual-install-v<версия>.zip` содержит DLL для AutoCAD и nanoCAD 24 с зависимостями, скрипты `install.cmd`/`uninstall.cmd` и инструкцию. Все файлы копируются только в `%APPDATA%` текущего пользователя, права администратора не нужны. Подробности — [installer_manual/INSTALL.md](../installer_manual/INSTALL.md).
+Архив выпуска `Teplov-Print-manual-install-v<версия>.zip` содержит DLL для AutoCAD и nanoCAD 24/25 с зависимостями, скрипты `install.cmd`/`uninstall.cmd` и инструкцию. Все файлы копируются только в `%APPDATA%` текущего пользователя, права администратора не нужны. Подробности — [installer_manual/INSTALL.md](../installer_manual/INSTALL.md).
 
 ## Ручная загрузка
 
@@ -20,7 +20,9 @@
 2. Выберите подходящую DLL.
 3. Запустите `ZBP_SHOW_PANEL`.
 
-В nanoCAD 24 выберите `NcadBatchPlot.dll` командой `NETLOAD` или `APPLOAD`; для загрузки при каждом запуске добавьте DLL в список автозагрузки окна `APPLOAD`. Меню «Teplov» в nanoCAD не создаётся (nanoCAD 24 не реализует API строки меню), команды вызываются из командной строки, например `ZBP_SHOW_PANEL`.
+В nanoCAD 24 и 25 выберите `NcadBatchPlot.dll` командой `NETLOAD` или `APPLOAD`. Для загрузки при каждом запуске добавьте DLL в список автозагрузки окна `APPLOAD`.
+
+После загрузки плагина введите `ZBP_SHOW_PANEL` в командной строке CAD. [Полный список команд](COMMANDS.md).
 
 Если AutoCAD выводит предупреждение безопасности, добавьте папку сборки в доверенные пути AutoCAD (`TRUSTEDPATHS`) либо подтвердите загрузку согласно политике организации.
 

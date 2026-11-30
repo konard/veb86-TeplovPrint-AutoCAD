@@ -12,6 +12,8 @@ internal static class TestPaths
 
     public static string PluginProjectPath => Get("PluginProjectPath");
 
+    public static string CommandGuidePath => Get("CommandGuidePath");
+
     private static string Get(string key)
     {
         var value = typeof(TestPaths).Assembly

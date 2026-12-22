@@ -151,3 +151,7 @@ dotnet build LA.BatchPlot.sln --configuration Debug
 Проект основан на open-source проекте [batchPrintZWCAD](https://github.com/Edwardhehe/batchPrintZWCAD). Автор исходного проекта: **Edwardhehe**.
 
 Лицензия — [MIT](LICENSE).
+
+## Панель и лента Teplov Print
+
+Файл частичной настройки `TeplovPrint.cuix` находится рядом с DLL. В AutoCAD 2020–2024 выполните `_CUILOAD`, выберите файл и нажмите «Загрузить». При необходимости включите вкладку и панель Teplov Print в рабочем пространстве. В nanoCAD 24–25 используйте импорт CUIX в настройках интерфейса, если он доступен в вашей сборке. Поддержка импорта без CFG требует проверки. Сначала загрузите DLL, чтобы команды были доступны.

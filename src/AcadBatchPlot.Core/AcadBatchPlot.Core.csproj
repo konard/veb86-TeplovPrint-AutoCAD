@@ -64,4 +64,7 @@
     </PropertyGroup>
     <Copy SourceFiles="$(_PdfiumSrc)" DestinationFiles="$(OutputPath)pdfium.dll" SkipUnchangedFiles="true" Condition="Exists('$(_PdfiumSrc)')" />
   </Target>
+  <ItemGroup>
+    <None Include="$(RepoRoot)resources/TeplovPrint.cuix" Link="TeplovPrint.cuix" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

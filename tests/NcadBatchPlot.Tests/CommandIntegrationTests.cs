@@ -8,6 +8,13 @@ namespace NcadBatchPlot.Tests;
 public class CommandIntegrationTests
 {
     [Fact]
+    public void NanoCadReceivesNativeConfirmationAfterPickOnly()
+    {
+        Assert.True(ZwcadBatchPlot.SelectionMousePolicy.InterceptRightClick(picked: false));
+        Assert.False(ZwcadBatchPlot.SelectionMousePolicy.InterceptRightClick(picked: true));
+    }
+
+    [Fact]
     public void StartupDoesNotCallTheCadMenuInstaller()
     {
         var graph = new PluginCallGraph(TestPaths.PluginPath);
